@@ -1,4 +1,4 @@
-# Container build for PR previews (see neolefty/officer-votes scripts/preview).
+# Container build for PR previews (see https://github.com/neolefty/pr-preview).
 # Production does not use this: it is a static site built by scripts/deploy.sh.
 FROM node:24-alpine AS build
 RUN corepack enable
