@@ -23,9 +23,10 @@ pnpm, not npm — `pnpm-lock.yaml` is the lockfile. Regenerating sprites is *not
 
 ## The three rules most easily broken
 
-1. **Depth 1 must stay byte-identical to the original.** `generator.test.ts` pins two depth-1 seeds by
-   hash. Every depth knob in `ramp.ts` is an identity at depth 1, and any balance fix must live
-   somewhere depth 1 never reaches (`applyCarry`, not combat).
+1. **Depth 1 changes on purpose, never as fallout.** `generator.test.ts` pins two depth-1 seeds by
+   hash, as a tripwire. When a deliberate change moves them, update the hashes in the same commit and
+   say there what moved and why. A fix aimed at depth 2+ belongs somewhere depth 1 never reaches
+   (`applyCarry`, not combat). See [invariant 1](docs/design.md#invariants).
 2. **`src/game/` is pure.** No DOM, no React, no URL, no `Math.random`, no `Date.now` — there is a lint
    rule. Entropy and clocks are injected at the edge, in `src/ui/`.
 3. **`GameState` round-trips through JSON**, because it is persisted across a 25-minute gap. Behavior is
